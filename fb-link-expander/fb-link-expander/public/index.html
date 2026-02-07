@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>페북 링크 변환기</title>
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, "Noto Sans KR", sans-serif; margin: 0; background:#f6f7f9; }
+    .wrap { max-width: 760px; margin: 40px auto; padding: 0 16px; }
+    .card { background:#fff; border-radius:16px; padding:20px; box-shadow: 0 10px 24px rgba(0,0,0,.06); }
+    h1 { font-size: 22px; margin: 0 0 12px; }
+    p { margin: 0 0 14px; color:#333; line-height: 1.5; }
+    .row { display:flex; gap:10px; }
+    input { flex:1; padding:14px 12px; border:1px solid #dcdfe6; border-radius:12px; font-size:14px; }
+    button { padding:14px 14px; border:0; border-radius:12px; cursor:pointer; font-weight:700; }
+    button.primary { background:#111; color:#fff; }
+    button.ghost { background:#eef0f4; color:#111; }
+    .out { margin-top:14px; padding:14px; border-radius:12px; background:#f1f3f7; word-break: break-all; }
+    .small { font-size:12px; color:#666; margin-top:10px; }
+    .err { color:#b00020; margin-top:10px; }
+    a { color:#0b57d0; text-decoration:none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>페북 공유 링크 → 게시글 링크 변환</h1>
+      <p>페이스북 앱 공유 링크(<code>facebook.com/share/...</code>)를 넣으면, 최종 게시글 링크로 풀어서 보여줘.</p>
+
+      <div class="row">
+        <input id="url" placeholder="https://www.facebook.com/share/p/..." />
+        <button class="primary" id="go">변환</button>
+      </div>
+
+      <div id="msg" class="err" style="display:none;"></div>
+
+      <div id="result" class="out" style="display:none;">
+        <div style="font-weight:700; margin-bottom:8px;">변환 결과</div>
+        <div id="finalUrl"></div>
+        <div class="row" style="margin-top:12px;">
+          <button class="ghost" id="copy">복사</button>
+          <button class="ghost" id="open">열기</button>
+          <button class="ghost" id="kakaoTip">카톡용 링크</button>
+        </div>
+        <div class="small">
+          카톡 미리보기는 환경에 따라 달라질 수 있어. 그래도 “긴 링크”로 붙여넣는 게 성공률이 제일 높아.
+        </div>
+      </div>
+
+      <div class="small" style="margin-top:16px;">
+        보안 때문에 facebook.com / m.facebook.com / fb.watch만 허용해.
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
